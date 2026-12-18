@@ -24,10 +24,6 @@
     "git.enableSmartCommit": true,
     "git.openRepositoryInParentFolders": "always",
     "markdown.preview.fontSize": 15,
-    "rest-client.fontFamily": "Maple Mono",
-    "rest-client.fontSize": 15,
-    "rest-client.previewOption": "exchange",
-    "rest-client.previewResponsePanelTakeFocus": false,
     "terminal.integrated.defaultProfile.windows": "PowerShell",
     "terminal.integrated.env.windows": {},
     "terminal.integrated.fontFamily": "Maple Mono NF",
@@ -39,7 +35,6 @@
     "window.titleBarStyle": "custom",
     "workbench.colorCustomizations": {},
     "workbench.colorTheme": "Light 2026",
-    "workbench.iconTheme": "material-icon-theme",
     "workbench.layoutControl.enabled": false,
     "workbench.sideBar.location": "right",
     "workbench.startupEditor": "newUntitledFile"
