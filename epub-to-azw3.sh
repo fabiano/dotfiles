@@ -6,7 +6,7 @@ CONTAINER="${EPUB_CONTAINER:-epub-to-azw3}"
 usage() {
   cat >&2 <<EOF
 Usage: $0 start [dir]
-       $0 convert <file.epub>
+       $0 convert <file.epub> [ebook-convert options...]
        $0 stop
 EOF
 }
@@ -36,6 +36,7 @@ calibre_start() {
 
 calibre_convert() {
   local epub="$1"
+  shift
 
   [[ -f "$epub" ]] || { echo "EPUB not found: $epub" >&2; return 1; }
 
@@ -70,7 +71,12 @@ calibre_convert() {
     return 1
   fi
 
-  podman exec "$CONTAINER" ebook-convert "/work/$rel_base.epub" "/work/$rel_azw3"
+  # Strip font-family from the book's CSS so the Kindle's font setting applies.
+  # Override with EPUB_FILTER_CSS (e.g. "font-family,line-height"); extra
+  # ebook-convert flags can be passed after the file name.
+  podman exec "$CONTAINER" ebook-convert "/work/$rel_base.epub" "/work/$rel_azw3" \
+    --filter-css "${EPUB_FILTER_CSS:-font-family}" \
+    "$@"
 }
 
 calibre_stop() {
@@ -84,8 +90,8 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
   case "$cmd" in
     start)   calibre_start "$@" ;;
     convert)
-      [[ $# -eq 1 ]] || { usage; exit 2; }
-      calibre_convert "$1"
+      [[ $# -ge 1 ]] || { usage; exit 2; }
+      calibre_convert "$@"
       ;;
     stop)    calibre_stop ;;
     *)       usage; exit 2 ;;
