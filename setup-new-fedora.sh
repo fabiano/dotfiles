@@ -62,8 +62,8 @@
   echo -e "[Desktop Entry]\nHidden=true" > $HOME/.local/share/applications/org.freedesktop.MalcontentControl.desktop
   echo -e "[Desktop Entry]\nHidden=true" > $HOME/.local/share/applications/org.freedesktop.problems.applet.desktop
   echo -e "[Desktop Entry]\nHidden=true" > $HOME/.local/share/applications/org.gnome.Yelp.desktop
+  echo -e "[Desktop Entry]\nHidden=true" > $HOME/.local/share/applications/org.neovim.nvim.desktop
   echo -e "[Desktop Entry]\nHidden=true" > $HOME/.local/share/applications/yelp.desktop
-  echo -e "[Desktop Entry]\nHidden=true" > $HOME/.local/share/applications/nvim.desktop
 
   # clone repository
   rm -rf $DOTFILES_INSTALL_DIR
